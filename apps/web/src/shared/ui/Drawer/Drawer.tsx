@@ -59,7 +59,9 @@ export const Drawer = (props: Props) => {
       element.close();
       unlock();
 
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [present]);
 

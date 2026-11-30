@@ -40,6 +40,7 @@ Implemented 2026-10-18 following user approval of a temporary paid-order simulat
 ## Shared Drawer revision — 2026-10-21
 
 - CartDrawer and the admin OrderDrawer use `src/shared/ui/Drawer` for native modality, focus restoration, scroll locking and entrance/exit animations. Contents unmount after exit; cart data/runtime stay in Zustand. Reduced-motion users skip animation, and rapid reopen cancels the pending exit. Order-only saving restrictions remain outside the shared component.
+- The Drawer restores focus with `preventScroll`. The document uses the browser's default instant scroll behavior so route navigation from the cart applies its scroll position immediately, including on mobile.
 
 ## Guest checkout cancellation and cart controls — 2026-10-21
 
