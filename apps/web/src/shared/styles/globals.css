@@ -22,10 +22,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 html,
 body {
   min-height: 100%;
@@ -56,10 +52,4 @@ img {
 :focus-visible {
   outline: 3px solid #48a8e8;
   outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
