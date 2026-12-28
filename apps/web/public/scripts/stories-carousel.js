@@ -79,6 +79,8 @@
 
     if (!(track instanceof HTMLElement) || !track.matches(trackSelector)) return;
 
+    if (track.scrollWidth <= track.clientWidth) return;
+
     const active = getActiveIndex(track);
 
     const target = new Map([

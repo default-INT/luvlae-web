@@ -58,7 +58,7 @@ export const HomeRoutine = (props: Props) => {
                   alt={item.alt}
                   width={1280}
                   height={853}
-                  sizes='(max-width: 759px) 76vw, (max-width: 1160px) 58vw, 670px'
+                  sizes='(max-width: 759px) 76vw, (max-width: 1144px) 30vw, 334px'
                 />
                 <figcaption>{item.caption}</figcaption>
               </figure>

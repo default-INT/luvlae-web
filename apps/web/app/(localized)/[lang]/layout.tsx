@@ -1,3 +1,5 @@
+import '@/shared/styles/globals.css';
+
 import { notFound } from 'next/navigation';
 
 import { siteUrl } from '@/shared/config/site';
@@ -6,6 +8,7 @@ import { getDictionary } from '@/shared/lib/i18n/index.server';
 import { Analytics } from '@/_app/analytics';
 import { defaultLocale, isLocale, locales } from '@/shared/config/i18n';
 import { manrope } from '@/shared/styles/fonts';
+import { SiteHeader } from '@/widgets/SiteHeader';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -37,7 +40,12 @@ export default async function LocalizedRootLayout(props: Readonly<Props>) {
 
   return (
     <html lang={lang} className={manrope.variable}>
-      <body>{children}<CartRuntime copy={dictionary.commerce}/><Analytics/></body>
+      <body>
+        <SiteHeader dictionary={dictionary} homePath={`/${lang}`}/>
+        {children}
+        <CartRuntime copy={dictionary.commerce}/>
+        <Analytics/>
+      </body>
     </html>
   );
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { CartButton } from '@/features/shopping-cart';
 
+import { HeaderAnnouncement } from './ui/HeaderAnnouncement';
 import { HeaderLink } from './ui/HeaderLink';
 import styles from './styles.module.scss';
 
@@ -9,12 +10,11 @@ import type { Dictionary } from '@/shared/config/i18n';
 
 export interface SiteHeaderProps {
   dictionary: Dictionary;
-  variant?: 'default' | 'home';
+  homePath?: string;
 }
 
 export const SiteHeader = (props: SiteHeaderProps) => {
-  const { dictionary, variant = 'default' } = props;
-  const isHome = variant === 'home';
+  const { dictionary, homePath = '/' } = props;
   const { siteHeader } = dictionary;
 
   const navigation = [
@@ -27,30 +27,28 @@ export const SiteHeader = (props: SiteHeaderProps) => {
     { label: siteHeader.navigation.faq, href: '/faq' },
   ];
 
-  const menu = (
-    <details className={styles.mobileMenu}>
-      <summary aria-label={siteHeader.openMenuLabel}><span/><span/><span/></summary>
-      <nav aria-label={siteHeader.mobileNavigationLabel}>
-        {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
-      </nav>
-    </details>
-  );
-
   return (
-    <header className={isHome ? `${styles.header} ${styles.home}` : styles.header}>
-      <div className={styles.inner}>
-        {isHome && menu}
-        <Link href='/' className={styles.brand} aria-label={siteHeader.homeLabel}>
-          LUVLAE<span className={styles.brandDot} aria-hidden='true'/>
-        </Link>
-        <nav className={styles.desktopNav} aria-label={siteHeader.navigationLabel}>
-          {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
-        </nav>
-        <div className={styles.actions}>
-          <CartButton copy={dictionary.commerce} compact={isHome}/>
-          {!isHome && menu}
+    <>
+      <HeaderAnnouncement homePath={homePath} text={dictionary.home.redesign.announcement}/>
+      <header className={styles.header}>
+        <div className={styles.inner}>
+          <details className={styles.mobileMenu}>
+            <summary aria-label={siteHeader.openMenuLabel}><span/><span/><span/></summary>
+            <nav aria-label={siteHeader.mobileNavigationLabel}>
+              {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
+            </nav>
+          </details>
+          <Link href={homePath} className={styles.brand} aria-label={siteHeader.homeLabel}>
+            LUVLAE<span className={styles.brandDot} aria-hidden='true'/>
+          </Link>
+          <nav className={styles.desktopNav} aria-label={siteHeader.navigationLabel}>
+            {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
+          </nav>
+          <div className={styles.cart}>
+            <CartButton copy={dictionary.commerce}/>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 };

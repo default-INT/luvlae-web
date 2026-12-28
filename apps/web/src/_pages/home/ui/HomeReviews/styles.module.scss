@@ -27,7 +27,7 @@
   > span {
     display: block;
     height: 0.72em;
-    color: var(--home-pink);
+    color: var(--color-accent);
     font-size: clamp(2.75rem, 11vw, 4rem);
     font-weight: 850;
     line-height: 1;
@@ -51,4 +51,23 @@
 
 .panelButton {
   margin: 0.5rem var(--home-gutter) 0;
+}
+
+@media (min-width: 760px) {
+  .reviewCard {
+    padding: clamp(0.9rem, 1.8vw, 1.4rem);
+
+    h3 {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+    }
+
+    blockquote {
+      font-size: clamp(0.95rem, 1.55vw, 1.1rem);
+    }
+  }
+
+  .section .panelButton {
+    width: var(--home-action-width);
+    margin: 1.25rem auto 0;
+  }
 }

@@ -5,6 +5,7 @@ import { CartRuntime } from '@/features/shopping-cart';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
 import { Analytics } from '@/_app/analytics';
 import { manrope } from '@/shared/styles/fonts';
+import { SiteHeader } from '@/widgets/SiteHeader';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -23,7 +24,12 @@ export default async function DefaultRootLayout(props: Readonly<Props>) {
 
   return (
     <html lang='en' className={manrope.variable}>
-      <body>{children}<CartRuntime copy={dictionary.commerce}/><Analytics/></body>
+      <body>
+        <SiteHeader dictionary={dictionary}/>
+        {children}
+        <CartRuntime copy={dictionary.commerce}/>
+        <Analytics/>
+      </body>
     </html>
   );
 }

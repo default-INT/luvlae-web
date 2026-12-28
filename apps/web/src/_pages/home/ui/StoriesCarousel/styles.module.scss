@@ -68,14 +68,22 @@
 
     &[aria-current='true']::before {
       width: 23px;
-      background: var(--home-pink);
+      background: var(--color-accent);
     }
   }
 }
 
 @media (min-width: 760px) {
-  .carousel {
-    --carousel-card-width: 62%;
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .track::after,
+  .pagination {
+    display: none;
   }
 }
 

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { siteUrl } from '@/shared/config/site';
 import { ActionLink } from '@/shared/ui/ActionLink';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import styles from './styles.module.scss';
 
@@ -62,7 +61,6 @@ export const AboutPage = (props: AboutPageProps) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label={informationUi.breadcrumbLabel}>

@@ -7,7 +7,6 @@ import { getDictionary } from '@/shared/lib/i18n/index.server';
 import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { LineBreakText } from '@/shared/ui/LineBreakText';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import styles from './styles.module.scss';
 
@@ -29,7 +28,6 @@ export const IngredientsPage = async () => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <div className={styles.heroShell}>
           <div className={styles.container}>

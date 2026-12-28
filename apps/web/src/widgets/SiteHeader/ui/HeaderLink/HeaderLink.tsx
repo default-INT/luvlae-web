@@ -14,5 +14,13 @@ export const HeaderLink = (props: Props) => {
   const target = href.split('?')[0];
   const active = pathname?.replace(/\/$/, '') === target;
 
-  return <Link href={href} aria-current={active ? 'page' : undefined}>{children}</Link>;
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}
+    >
+      {children}
+    </Link>
+  );
 };

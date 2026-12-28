@@ -38,6 +38,7 @@ export const isKnownRejectedShippingSessionRequest = (error: unknown): error is 
 // Parameters are built exclusively from the immutable persisted quote, never from retry-time configuration.
 export const checkoutSessionParameters = (attempt: CheckoutAttempt): Stripe.Checkout.SessionCreateParams => ({
   mode: 'payment', ui_mode: 'embedded_page', redirect_on_completion: 'never',
+  branding_settings: { button_color: '#dc0067' },
   allowed_payment_method_types: ['card'], billing_address_collection: 'required', locale: 'en',
   wallet_options: { link: { display: 'never' } },
   name_collection: { individual: { enabled: true, optional: false } },

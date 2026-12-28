@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { MoreReviews } from '../MoreReviews';
 import { ReviewRow } from '../ReviewRow';
@@ -35,7 +34,6 @@ export const ReviewsPage = (props: Props) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <header className={styles.header}>
           <div className={styles.container}>

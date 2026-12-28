@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { ProductRating } from '@/entities/product/index.ui';
-import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 
 import styles from './styles.module.scss';
 
@@ -20,24 +19,16 @@ export const HomeHero = (props: Props) => {
   return (
     <section className={styles.hero} aria-labelledby='home-heading'>
       <div className={styles.heroInner}>
-        <picture>
-          <source
-            media='(max-width: 640px)'
-            srcSet='/images/main/luvlae-home-model-mobile.webp'
-            width={1800}
-            height={900}
-          />
-          <Image
-            className={styles.heroPhoto}
-            src='/images/main/luvlae-home-model.webp'
-            alt={home.promo.imageAlt}
-            width={1090}
-            height={887}
-            sizes='(max-width: 1100px) 58vw, 680px'
-            loading='eager'
-            fetchPriority='high'
-          />
-        </picture>
+        <Image
+          className={styles.heroPhoto}
+          src='/images/main/luvlae-home-model-mobile.webp'
+          alt={home.promo.imageAlt}
+          width={1800}
+          height={900}
+          sizes='(max-width: 640px) 160vw, (max-width: 1144px) 110vw, 1259px'
+          loading='eager'
+          fetchPriority='high'
+        />
         <div className={styles.heroMeta}>
           <Link href='/reviews' className={styles.rating}>
             <ProductRating copy={home.feedback} variant='inline' showSeparator/>
@@ -58,14 +49,13 @@ export const HomeHero = (props: Props) => {
             <span className={styles.productName}>{copy.productName}</span>
             <span className={styles.heroTitle}>
               <span className={styles.heroLine}>{copy.heroTitle}</span>{' '}
-              <span className={`${styles.heroLine} ${styles.underline}`}>{copy.heroEmphasis}</span>{' '}
-              <span className={`${styles.heroLine} ${styles.underline}`}>{copy.heroEmphasisEnd}</span>
+              <span className={styles.heroLine}>{copy.heroEmphasis}</span>{' '}
+              <span className={styles.heroLine}>{copy.heroEmphasisEnd}</span>
             </span>
           </h1>
           <Link href='/reviews' className={styles.reviewCardLink}>
             <span>{copy.heroReviewPrompt}</span>
             <span className={styles.reviewCardStars} aria-hidden='true'>★★★★★</span>
-            <ArrowUpRightIcon className={styles.reviewCardArrow}/>
           </Link>
         </div>
       </div>

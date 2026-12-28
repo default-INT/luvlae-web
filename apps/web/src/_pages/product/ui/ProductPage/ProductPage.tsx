@@ -16,7 +16,6 @@ import { ActionLink } from '@/shared/ui/ActionLink';
 import { Reveal } from '@/shared/ui/Reveal';
 import { ProductGallery } from '@/widgets/ProductGallery';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { CustomerStory } from '../CustomerStory';
 import { ProductFaq } from '../ProductFaq';
@@ -102,7 +101,6 @@ export const ProductPage = async () => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label={page.breadcrumbLabel}>

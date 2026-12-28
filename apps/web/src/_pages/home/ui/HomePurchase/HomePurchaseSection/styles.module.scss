@@ -64,13 +64,19 @@
   min-width: 0;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 760px) {
   .section {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
   }
 
   .intro {
     grid-column: 1 / -1;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .benefits {
+    justify-content: center;
   }
 }

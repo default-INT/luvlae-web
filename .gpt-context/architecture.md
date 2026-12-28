@@ -214,7 +214,7 @@ If on-site payment is approved, begin with server-side operations and Route Hand
 
 ## Header navigation — 2026-11-15
 
-SiteHeader product links use `?offer=best-value`, resolved client-side against the current PDP catalog highlight (fallback: standard). Product view analytics resolves the same alias to the real offer ID and price. The header does not fetch catalog data, preserving existing page caching. HeaderLink uses usePathname and aria-current for desktop/mobile active navigation, independently of offer query strings.
+The default and localized root layouts render `SiteHeader` once. The announcement uses the current pathname to appear above the header on the homepage. SiteHeader product links use `?offer=best-value`, resolved client-side against the current PDP catalog highlight (fallback: standard). Product view analytics resolves the same alias to the real offer ID and price. The header does not fetch catalog data, preserving existing page caching. HeaderLink uses `usePathname` and `aria-current` for desktop and mobile active navigation, independently of offer query strings.
 
 ## Homepage section motion — 2026-11-15
 

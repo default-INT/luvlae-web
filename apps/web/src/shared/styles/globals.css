@@ -6,7 +6,9 @@
   --color-navy-strong: #082f63;
   --color-blue: #14648d;
   --color-blue-soft: #c8e6ff;
-  --color-indigo: #3520a1;
+  --color-accent: #dc0067;
+  --color-accent-hover: #b90056;
+  --color-accent-soft: #fff3f8;
   --color-gold: #ffc928;
   --color-text: #43474f;
   --color-border: #d8dce9;
@@ -50,6 +52,6 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid #48a8e8;
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }

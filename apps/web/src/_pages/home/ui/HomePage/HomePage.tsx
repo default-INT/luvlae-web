@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { siteUrl } from '@/shared/config/site';
 import { Reveal } from '@/shared/ui/Reveal';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { HomePurchaseProvider, HomePurchaseSection } from '../HomePurchase';
 import { HomeGuides } from '../HomeGuides';
@@ -53,8 +52,6 @@ export const HomePage = (props: HomePageProps) => {
     <>
       <script src='/scripts/stories-carousel.js' async/>
       <div className={styles.home}>
-        <p className={styles.announcement}>{copy.announcement}</p>
-        <SiteHeader dictionary={dictionary} variant='home'/>
         <main className={styles.main}>
           <HomeHero dictionary={dictionary}/>
 

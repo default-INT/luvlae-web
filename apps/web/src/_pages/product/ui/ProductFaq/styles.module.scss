@@ -42,7 +42,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid #48a8e8;
+      outline: 3px solid var(--color-accent);
       outline-offset: -4px;
       border-radius: 12px;
     }
@@ -76,7 +76,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--color-blue);
+  color: var(--color-accent);
   transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &::before,

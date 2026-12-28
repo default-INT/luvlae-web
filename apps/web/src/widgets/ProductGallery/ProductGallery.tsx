@@ -65,7 +65,7 @@ export const ProductGallery = (props: ProductGalleryProps) => {
               width={item.width}
               height={item.height}
               priority={!home && index === 0}
-              sizes={home ? '(max-width: 760px) 70vw, 450px' : '(max-width: 800px) 100vw, 56vw'}
+              sizes={home ? '(width < 760px) 70vw, (width < 1144px) 46vw, 524px' : '(max-width: 800px) 100vw, 56vw'}
               key={item.id}
             />
           ))}

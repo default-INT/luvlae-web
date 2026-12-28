@@ -9,7 +9,6 @@ import { defaultLocale } from '@/shared/config/i18n';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
 import { EcommerceEvent } from '@/shared/ui/EcommerceEvent';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { EmbeddedCheckout } from '../EmbeddedCheckout';
 import { CheckoutStatus } from '../CheckoutStatus';
@@ -32,7 +31,6 @@ export const CheckoutPage = async (props: Props) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <section className={styles.heading}>
           <p>{copy.checkoutEyebrow}</p><h1>{copy.checkoutTitle}</h1>

@@ -7,7 +7,6 @@ import { getDictionary } from '@/shared/lib/i18n/index.server';
 import { ActionLink } from '@/shared/ui/ActionLink';
 import { LineBreakText } from '@/shared/ui/LineBreakText';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import styles from './styles.module.scss';
 
@@ -33,7 +32,6 @@ export const InformationPage = async (props: InformationPageProps) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label={informationUi.breadcrumbLabel}>

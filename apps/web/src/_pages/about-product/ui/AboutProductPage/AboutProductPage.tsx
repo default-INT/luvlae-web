@@ -5,7 +5,6 @@ import { ActionLink } from '@/shared/ui/ActionLink';
 import { LineBreakText } from '@/shared/ui/LineBreakText';
 import { Reveal } from '@/shared/ui/Reveal';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { SectionHeading } from '../SectionHeading';
 import { InfoCard } from '../InfoCard';
@@ -62,7 +61,6 @@ export const AboutProductPage = (props: AboutProductPageProps) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main>
         <section className={styles.hero}>
           <div className={styles.container}>

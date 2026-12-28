@@ -2,7 +2,6 @@ import Link from 'next/link';
 
 import { siteUrl } from '@/shared/config/site';
 import { SiteFooter } from '@/widgets/SiteFooter';
-import { SiteHeader } from '@/widgets/SiteHeader';
 import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 
 import styles from './styles.module.scss';
@@ -34,7 +33,6 @@ export const ProductFilmPage = (props: Props) => {
 
   return (
     <>
-      <SiteHeader dictionary={dictionary}/>
       <main className={styles.main}>
         <h1>{video.label}</h1>
         <video

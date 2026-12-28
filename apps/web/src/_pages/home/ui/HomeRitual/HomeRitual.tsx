@@ -30,7 +30,7 @@ export const HomeRitual = (props: Props) => {
         alt={copy.finalImageAlt}
         width={1536}
         height={1024}
-        sizes='(max-width: 640px) 92vw, 1050px'
+        sizes='(max-width: 759px) 92vw, (max-width: 1144px) 45vw, 524px'
       />
       <Link href='/reviews' className={styles.rating}>
         <ProductRating copy={home.feedback} variant='inline'/>

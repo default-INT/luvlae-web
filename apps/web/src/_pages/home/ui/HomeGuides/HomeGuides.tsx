@@ -33,7 +33,7 @@ export const HomeGuides = (props: Props) => {
   return (
     <Reveal>
       <section className={styles.section} aria-labelledby='guides-heading'>
-        <div>
+        <div className={styles.intro}>
           <h2 id='guides-heading'>{copy.guideTitle}</h2>
           <p className={styles.guideSubtitle}>{copy.guideSubtitle}</p>
         </div>
@@ -44,7 +44,7 @@ export const HomeGuides = (props: Props) => {
             alt={copy.guideImageAlt}
             width={2020}
             height={778}
-            sizes='(max-width: 640px) 92vw, 1050px'
+            sizes='(width < 760px) 92vw, 760px'
           />
           <Image
             className={styles.originBadge}
@@ -58,7 +58,9 @@ export const HomeGuides = (props: Props) => {
         <ul className={styles.guideLinks}>
           {guides.map(guide => <li key={guide.href}><Link href={guide.href}>{guide.label}</Link></li>)}
         </ul>
-        <div><HomeRepeatPurchase copy={commerce}/></div>
+        <div className={styles.purchase}>
+          <HomeRepeatPurchase copy={commerce}/>
+        </div>
       </section>
     </Reveal>
   );

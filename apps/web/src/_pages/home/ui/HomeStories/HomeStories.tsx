@@ -51,7 +51,7 @@ export const HomeStories = (props: Props) => {
               alt={story.imageAlt}
               width={story.width}
               height={story.height}
-              sizes='(max-width: 640px) 80vw, 660px'
+              sizes='(max-width: 759px) 76vw, (max-width: 1144px) 30vw, 334px'
             />
             <figcaption>
               <blockquote>“{story.quote}”</blockquote>

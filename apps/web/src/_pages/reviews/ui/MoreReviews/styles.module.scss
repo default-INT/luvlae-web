@@ -11,10 +11,10 @@
   min-height: 42px;
   margin: 1.25rem auto;
   padding: 0.55rem 1.1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent);
   border-radius: 999px;
   background: transparent;
-  color: var(--color-navy-strong);
+  color: var(--color-accent);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 750;
@@ -28,13 +28,12 @@
   transition: border-color 250ms ease, background-color 250ms ease, transform 250ms ease;
 
   &:hover {
-    border-color: var(--color-blue);
-    background: var(--color-surface-muted);
+    background: var(--color-accent-soft);
     transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 }

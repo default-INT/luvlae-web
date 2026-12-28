@@ -50,3 +50,23 @@
     display: block;
   }
 }
+
+@media (min-width: 760px) {
+  .routineSection {
+    margin-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .routineCard img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .routineCard figcaption {
+    padding-block: 0.85rem;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+  }
+
+  .content .routineButton {
+    width: var(--home-action-width);
+    justify-self: center;
+  }
+}

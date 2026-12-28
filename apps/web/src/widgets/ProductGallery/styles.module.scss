@@ -94,7 +94,7 @@
   border: 1px solid var(--color-border);
   border-radius: 50%;
   background: rgb(255 255 255 / 92%);
-  color: var(--color-navy);
+  color: var(--color-accent);
   box-shadow: var(--shadow-card);
   font: inherit;
   font-size: 2.2rem;
@@ -104,7 +104,7 @@
   transition: opacity 200ms ease, background-color 200ms ease, color 200ms ease;
 
   &:hover {
-    background: var(--color-blue);
+    background: var(--color-accent);
     color: white;
   }
 
@@ -157,7 +157,7 @@
   }
 
   label:hover {
-    border-color: #72b9df;
+    border-color: var(--color-accent);
     transform: translateY(-3px);
     box-shadow: 0 10px 20px rgb(0 35 79 / 12%);
   }
@@ -177,12 +177,12 @@
 
 @for $index from 1 through 6 {
   .galleryControl:has(.option#{$index}:checked) .thumbnails .option#{$index} {
-    border-color: var(--color-blue);
-    box-shadow: 0 0 0 3px rgb(42 143 203 / 12%);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
   }
 
   .galleryControl:has(.option#{$index}:focus-visible) .thumbnails .option#{$index} {
-    outline: 3px solid #48a8e8;
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
 }
@@ -226,12 +226,6 @@
     border-radius: 12px;
     background: #fff;
     box-shadow: none;
-
-    img {
-      inset: 8%;
-      width: 84%;
-      height: 84%;
-    }
   }
 
   .galleryArrow {
@@ -256,7 +250,29 @@
 
 @for $index from 1 through 6 {
   .home .galleryControl:has(.option#{$index}:checked) .thumbnails .option#{$index} {
-    border-color: var(--home-ink, var(--color-navy));
     box-shadow: none;
+  }
+}
+
+@media (width < 760px) {
+  .home .mainImage img {
+    inset: 8%;
+    width: 84%;
+    height: 84%;
+  }
+}
+
+@media (min-width: 760px) {
+  .home {
+    .galleryControl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thumbnails {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
   }
 }
