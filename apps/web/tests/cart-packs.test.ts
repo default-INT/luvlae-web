@@ -5,6 +5,8 @@ import { createCartStore } from '../src/features/shopping-cart/model/store';
 import {
   cartKey, parseCart, parseOffers, parsePending, pendingKey, pendingRequest, selectPurchaseOffer, toCartOffer,
 } from '../src/features/shopping-cart/model/cart';
+import { getHomePurchaseOffers, selectHomePurchase } from '../src/features/shopping-cart/model/home-purchase';
+import { getPackSavings, hasPurchasePrice } from '../src/features/shopping-cart/model/purchase-price';
 import { dictionaryShape } from '../src/shared/config/i18n/dictionary';
 
 import type { ProductOffer } from '../src/entities/product';
@@ -261,4 +263,80 @@ test('query selection defaults invalid, archived and duplicate offers to standar
   assert.equal(selectPurchaseOffer(soldOut, two).invalid, false);
   assert.equal(selectPurchaseOffer(offers, three).selected?.offerId, three);
   assert.equal(selectPurchaseOffer(offers, two).selected?.offerId, two);
+});
+
+test('Home defaults to the highlighted pack and both purchase routes use the current selection', () => {
+  const source: ProductOffer = {
+    ...product,
+    storefront: { homeOfferIds: ['standard', two, three], highlightedOfferId: two, highlightBadge: 'bestValue' },
+  };
+
+  const catalog = getHomePurchaseOffers(source);
+  const store = createCartStore();
+  assert.deepEqual(catalog.offers.map(value => value.offerId), ['standard', two, three]);
+  assert.equal(selectHomePurchase(catalog).selected?.offerId, two);
+
+  const primary = selectHomePurchase(catalog, 'standard').selected!;
+  const repeat = selectHomePurchase(catalog, three).selected!;
+  assert.equal(store.getState().add(toCartOffer(source, primary), 1), true);
+  assert.equal(store.getState().open, true);
+  store.getState().setOpen(false);
+  assert.equal(store.getState().add(toCartOffer(source, repeat), 1), true);
+  assert.equal(store.getState().open, true);
+  assert.deepEqual(store.getState().items.map(value => [value.offerId, value.quantity]), [
+    ['standard', 1], [three, 1],
+  ]);
+  assert.equal(store.getState().offers[cartKey({ sku, offerId: three })].price.unitAmount, 3999);
+});
+
+test('Home keeps a sold-out highlighted choice and leaves selection open without a standard slot', () => {
+  const storefront = { homeOfferIds: [three, two], highlightedOfferId: two, highlightBadge: 'bestValue' } as const;
+
+  const source: ProductOffer = {
+    ...product,
+    storefront: { ...storefront, homeOfferIds: [...storefront.homeOfferIds] },
+    purchaseOffers: product.purchaseOffers?.map(value => value.offerId === two ? { ...value, availableQuantity: 0 } : value),
+  };
+
+  const selection = selectHomePurchase(getHomePurchaseOffers(source));
+  assert.equal(selection.invalid, false);
+  assert.equal(selection.selected?.offerId, two);
+  assert.equal(selection.selected?.availableQuantity, 0);
+
+  const unhighlighted = getHomePurchaseOffers({ ...source, storefront: { ...source.storefront!, highlightedOfferId: null } });
+  assert.deepEqual(unhighlighted.offers.map(value => value.offerId), [three, two]);
+  assert.deepEqual(selectHomePurchase(unhighlighted), { selected: undefined, invalid: false });
+  assert.equal(selectHomePurchase(unhighlighted, three).selected?.offerId, three);
+});
+
+test('Home pack savings use integer cents and disappear when the bundle or standard price is unavailable', () => {
+  const [standard, double, triple] = product.purchaseOffers!;
+  assert.equal(getPackSavings(double, standard), 999);
+  assert.equal(getPackSavings(triple, standard), 1998);
+  assert.equal(getPackSavings(standard, standard), 0);
+  assert.equal(getPackSavings(double), 0);
+  const repriced = { ...double, price: { ...double.price, unitAmount: 4399 } };
+  assert.equal(getPackSavings(repriced, standard), 0);
+  const noPrice = { ...double, price: { ...double.price, unitAmount: 0 } };
+  assert.equal(hasPurchasePrice(noPrice), false);
+  assert.equal(getPackSavings(noPrice, standard), 0);
+});
+
+test('Home preserves every configured slot in display order and an empty configuration has no offers', () => {
+  const fourth = '00000000-0000-4000-8000-000000000004';
+  const extra = { ...product.purchaseOffers![2], offerId: fourth, unitsPerPack: 4, patchesPerPack: 240 };
+
+  const source: ProductOffer = {
+    ...product,
+    purchaseOffers: [...product.purchaseOffers!, extra],
+    storefront: { homeOfferIds: [three, fourth, two], highlightedOfferId: null, highlightBadge: 'bestValue' },
+  };
+
+  const catalog = getHomePurchaseOffers(source);
+  assert.deepEqual(catalog.offers.map(offer => offer.offerId), [three, fourth, two]);
+  assert.equal(selectHomePurchase(catalog).selected, undefined);
+  assert.equal(selectHomePurchase(catalog, two).selected?.offerId, two);
+  assert.deepEqual(getHomePurchaseOffers({ ...source, storefront: { ...source.storefront!, homeOfferIds: [] } }).offers, []);
+  assert.deepEqual(getHomePurchaseOffers({ ...source, storefront: undefined }).offers, []);
+  assert.deepEqual(getHomePurchaseOffers(null).offers, []);
 });

@@ -1,5 +1,11 @@
 # SEO requirements for Luvlae.com
 
+## Homepage redesign — approved navigation
+
+- The first **View Product** CTA opens the [product page](../apps/web/app/(default)/products/berberine-patches/page.tsx) at `/products/berberine-patches`.
+- **Read All Reviews** and **Explore more stories** both open the same dedicated customer reviews page. Its URL is undecided.
+- These are requirements for the redesign. Neither destination should use an in-page scroll or modal.
+
 ## Product purchase metadata — 2026-11-26
 
 The canonical product page targets U.S. purchase searches. Its title highlights the 60-count pack and free shipping, and its meta description specifies the contiguous U.S. and no minimum order, consistent with [the shipping policy copy](../apps/web/src/shared/config/i18n/messages/en.yaml). The product sitemap `lastmod` records the metadata update.

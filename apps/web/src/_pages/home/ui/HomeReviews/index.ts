@@ -1,0 +1,1 @@
+export { HomeReviews } from './HomeReviews';

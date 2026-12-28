@@ -4,6 +4,7 @@ import { OrderCartSync } from '@/features/shopping-cart';
 import { getPurchaseAnalytics } from '@/entities/order';
 import { normalizePackSnapshot, product } from '@/entities/product';
 import { money } from '@/shared/lib/money';
+import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { EcommerceEvent } from '@/shared/ui/EcommerceEvent';
 
 import { OrderPaymentStatus } from '../OrderPaymentStatus';
@@ -72,7 +73,7 @@ export const OrderResult = (props: Props) => {
             <span>{copy.total}</span><strong>{money(order.pricing.total ?? order.pricing.subtotal)}</strong>
           </div>
         </div>
-        <Link className={styles.back} href={product.bestValuePath}>{copy.backToProduct} ↗</Link>
+        <Link className={styles.back} href={product.bestValuePath}>{copy.backToProduct} <ArrowUpRightIcon/></Link>
       </section>
     </main>
   );

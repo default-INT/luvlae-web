@@ -12,9 +12,10 @@ process.env.NEXT_PUBLIC_APP_ENV = 'production';
 process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = 'G-LISTTEST01';
 const { trackItemListEvent } = await import('../src/shared/lib/analytics');
 const { getHomeOfferListAnalytics, getProductAnalytics } = await import('../src/entities/product');
+const { getOfferSelection } = await import('../src/_pages/home/ui/HomePurchase/OfferListAnalytics/utils/getOfferSelection');
 
 const { observeOfferImpressions } = await import(
-  '../src/_pages/home/ui/PurchaseOffers/ui/OfferListAnalytics/utils/observeOfferImpressions'
+  '../src/_pages/home/ui/HomePurchase/OfferListAnalytics/utils/observeOfferImpressions'
 );
 
 const offers: PurchaseOffer[] = [1, 2, 3].map((unitsPerPack, index) => ({
@@ -181,4 +182,28 @@ test('observer emits only half-visible cards once per mount and retains dedupe a
   emit([1, 1, 1]);
   assert.equal(queue.filter(row => row[0] === 'event').length, 2);
   stopAgain();
+});
+
+test('explicit radio changes send only the changed variant and preserve its list position', () => {
+  const list = getHomeOfferListAnalytics(offers);
+  assert.equal(getOfferSelection(list, offers[1].offerId, offers[1].offerId), null);
+  assert.equal(getOfferSelection(list, offers[1].offerId, 'absent'), null);
+
+  const firstChange = getOfferSelection(list, offers[1].offerId, offers[2].offerId);
+  const secondChange = getOfferSelection(list, offers[2].offerId, offers[0].offerId);
+  assert.ok(firstChange && secondChange);
+  assert.equal(trackItemListEvent('select_item', firstChange), true);
+  assert.equal(trackItemListEvent('select_item', secondChange), true);
+  assert.deepEqual(queue.filter(row => row[1] === 'select_item').map(row => (row[2] as ItemListParameters).items), [
+    [list.items[2]], [list.items[0]],
+  ]);
+});
+
+test('invalid Home prices are excluded without renumbering the remaining positions', () => {
+  const missing = { ...offers[0], price: undefined } as unknown as PurchaseOffer;
+  const nonPositive = { ...offers[1], price: { ...offers[1].price, unitAmount: 0 } };
+  const list = getHomeOfferListAnalytics([missing, nonPositive, offers[2]]);
+  assert.deepEqual(list.items.map(item => [item.index, item.item_variant, item.price]), [[2, offers[2].offerId, 39.99]]);
+  assert.equal(getOfferSelection(list, undefined, missing.offerId), null);
+  assert.equal(getOfferSelection(list, undefined, nonPositive.offerId), null);
 });

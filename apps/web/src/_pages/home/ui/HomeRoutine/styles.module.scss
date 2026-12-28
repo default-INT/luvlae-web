@@ -1,0 +1,52 @@
+.routineSection {
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block: clamp(0.75rem, 2.4vw, 1.35rem);
+}
+
+.content {
+  display: grid;
+  gap: clamp(0.55rem, 2vw, 1rem);
+}
+
+.content .panel {
+  padding-block: clamp(0.55rem, 2vw, 1.25rem);
+}
+
+.routineCard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: #add8fc;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.15;
+    object-fit: cover;
+  }
+
+  figcaption {
+    padding: 0.48rem 0.75rem;
+    font-size: clamp(0.9rem, 4vw, 1.25rem);
+    font-weight: 850;
+    line-height: 1.2;
+  }
+}
+
+.content .routineButton {
+  min-height: clamp(48px, 12vw, 56px);
+}
+
+.routineSection .content h2 {
+  font-size: clamp(1.45rem, 7vw, 2.75rem);
+}
+
+@media (max-width: 640px) {
+  .content h2 span {
+    display: block;
+  }
+}

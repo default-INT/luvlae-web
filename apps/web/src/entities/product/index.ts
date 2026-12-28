@@ -6,4 +6,3 @@ export type { ProductOffer, PurchaseOffer, ProductStorefront, ProductOfferSnapsh
 export { normalizePackSnapshot, standardOfferId } from './model/pack-snapshot';
 export type { PackSnapshot, PackSnapshotInput } from './model/pack-snapshot';
 export { publicOffers, publicStorefront } from './model/purchase-offers';
-export { ProductRating } from './ui/ProductRating';

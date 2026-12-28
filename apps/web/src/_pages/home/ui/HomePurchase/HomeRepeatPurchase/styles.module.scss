@@ -1,0 +1,22 @@
+.repeat {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--home-ink, var(--color-navy));
+
+  p {
+    margin: 0;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+
+  strong {
+    text-align: right;
+  }
+}

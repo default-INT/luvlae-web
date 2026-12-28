@@ -15,6 +15,9 @@ Add focused notes here when the project gains durable architecture, development 
 
 ## Index
 
+- [Homepage redesign and customer reviews — implementation plan](home-redesign-plan.md)
+- [Mobile homepage — visual audit and required changes](home-mobile-visual-audit.md)
+
 - [Live Rich Results verification — 2026-11-15](rich-results-2026-11-15.md)
 
 - [Homepage product film and media delivery](home-video.md)

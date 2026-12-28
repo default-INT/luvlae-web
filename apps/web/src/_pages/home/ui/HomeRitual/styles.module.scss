@@ -1,0 +1,70 @@
+@use '../heading-motion';
+
+.section {
+  display: grid;
+  gap: clamp(0.65rem, 2vw, 1.15rem);
+  text-align: center;
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block-start: clamp(1.7rem, 5vw, 3.85rem);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--home-radius);
+    object-fit: cover;
+    aspect-ratio: 3 / 2;
+    margin-block-end: 0.2rem;
+    object-position: 60% center;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 8.6vw, 3.25rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+@include heading-motion.reveal-title;
+
+@media (max-width: 640px) {
+  .heading .titleLine {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 760px) {
+  .section {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+    align-items: center;
+
+    img {
+      grid-row: span 6;
+      height: 100%;
+      max-height: 440px;
+      margin-block-end: 0;
+    }
+  }
+}
+
+.rating {
+  justify-self: center;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  > p {
+    justify-content: center;
+  }
+}

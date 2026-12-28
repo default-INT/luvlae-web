@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { siteUrl } from '@/shared/config/site';
 import { defaultLocale } from '@/shared/config/i18n';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
+import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { LineBreakText } from '@/shared/ui/LineBreakText';
 import { SiteFooter } from '@/widgets/SiteFooter';
 import { SiteHeader } from '@/widgets/SiteHeader';
@@ -86,9 +87,9 @@ export const IngredientsPage = async () => {
             <p className={styles.eyebrow}>{page.relatedEyebrow}</p>
             <h2 id='related-title'>{page.relatedTitle}</h2>
             <div className={styles.relatedGrid}>
-              <Link href='/products/berberine-patches?offer=best-value'>{page.productLink}<span aria-hidden='true'>↗</span></Link>
-              <Link href='/berberine-patch-safety'>{page.safetyLink}<span aria-hidden='true'>↗</span></Link>
-              <Link href='/science/berberine-patches'>{page.scienceLink}<span aria-hidden='true'>↗</span></Link>
+              <Link href='/products/berberine-patches?offer=best-value'>{page.productLink}<ArrowUpRightIcon/></Link>
+              <Link href='/berberine-patch-safety'>{page.safetyLink}<ArrowUpRightIcon/></Link>
+              <Link href='/science/berberine-patches'>{page.scienceLink}<ArrowUpRightIcon/></Link>
             </div>
           </div>
         </section>

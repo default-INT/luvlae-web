@@ -1,0 +1,297 @@
+@use '../heading-motion';
+
+.hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 5%, #e8f4ff 8%, #d2e8fc 55%, #bbdcf8 100%);
+}
+
+.heroInner {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(var(--home-width) + var(--home-gutter) * 2));
+  min-height: clamp(310px, 85vw, 510px);
+  margin-inline: auto;
+  padding: clamp(0.6rem, 2.4vw, 2rem) var(--home-gutter) clamp(1.75rem, 5vw, 4rem);
+}
+
+.heroPhoto {
+  position: absolute;
+  z-index: -1;
+  right: max(-8%, -3rem);
+  bottom: 0;
+  display: block;
+  width: clamp(245px, 79%, 690px);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+  mask-image: linear-gradient(transparent, #000 8%);
+}
+
+.heroMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-block-end: clamp(0.65rem, 2vw, 1.4rem);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  width: fit-content;
+  min-height: 36px;
+  color: var(--home-ink);
+  text-decoration: none;
+
+  > p {
+    justify-content: center;
+    gap: 0.28rem;
+    margin: 0;
+    font-size: clamp(0.69rem, 3vw, 0.97rem);
+  }
+
+  > p span:first-child {
+    color: #a56800;
+    font-size: clamp(0.85rem, 3.6vw, 1.15rem);
+    letter-spacing: 0.025em;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.salesBadge {
+  display: grid;
+  place-content: center;
+  min-width: clamp(50px, 13.5vw, 84px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid #97c4ef;
+  border-radius: 50%;
+  background: #d7edff;
+  color: var(--home-ink);
+  font-size: clamp(0.58rem, 2.45vw, 0.84rem);
+  font-weight: 750;
+  line-height: 1.06;
+  text-align: center;
+  white-space: nowrap;
+
+  strong {
+    font-size: clamp(1.03rem, 4.35vw, 1.75rem);
+    font-weight: 850;
+    letter-spacing: -0.07em;
+  }
+}
+
+.badgeShape,
+.reviewCardStars {
+  display: none;
+}
+
+.heroCopy {
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.25rem, 4.9vw, 2.75rem);
+  width: 52%;
+  max-width: 570px;
+
+  h1 {
+    display: grid;
+    gap: clamp(1.05rem, 3.9vw, 2.45rem);
+    margin: 0;
+  }
+}
+
+.productName {
+  font-size: clamp(0.7rem, 2.65vw, 1rem);
+  font-weight: 800;
+}
+
+.heroTitle {
+  font-size: clamp(1.52rem, 7.1vw, 4.5rem);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.underline {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: var(--home-pink);
+  text-decoration-thickness: 0.085em;
+  text-underline-offset: 0.15em;
+  text-decoration-skip-ink: auto;
+}
+
+.reviewCardLink {
+  display: grid;
+  gap: 0.35rem;
+  width: clamp(100px, 33vw, 210px);
+  padding: clamp(0.65rem, 2.6vw, 1.15rem);
+  border-radius: clamp(0.75rem, 2.4vw, 1.2rem);
+  background: #e7f2fe;
+  color: var(--home-ink);
+  font-size: clamp(0.83rem, 3vw, 1.2rem);
+  font-weight: 850;
+  line-height: 1.14;
+  text-decoration: none;
+
+  .reviewCardArrow {
+    color: var(--home-pink);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .heroInner {
+    min-height: max(265px, 82vw);
+    padding-block: 0.3rem 1rem;
+  }
+
+  .heroPhoto {
+    right: -24%;
+    width: 160%;
+    max-width: none;
+    max-height: none;
+    mask-image: none;
+    animation: heroFadeIn 400ms ease-out both;
+  }
+
+  .heroMeta {
+    margin-block-end: 0.65rem;
+  }
+
+  .rating > p span:first-child {
+    color: #ffad00;
+  }
+
+  .salesBadge {
+    position: relative;
+    isolation: isolate;
+    min-width: clamp(50px, 15vw, 70px);
+    border: 0;
+    background: transparent;
+    animation: heroFadeIn 260ms ease-out 400ms both;
+
+    strong {
+      font-family: Georgia, serif;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  .badgeShape {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    fill: #b6dafe;
+    stroke: #77a8d7;
+    stroke-width: 1.2;
+    filter: drop-shadow(0 1px 2px rgb(22 66 114 / 22%));
+  }
+
+  .badgeSparkles {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .heroCopy {
+    gap: clamp(1.7rem, 11vw, 3.2rem);
+    width: 54%;
+
+    h1 {
+      display: block;
+    }
+  }
+
+  .productName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .heroTitle {
+    font-size: clamp(1.4rem, 7.3vw, 2.65rem);
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+    text-wrap: initial;
+  }
+
+  .heroTitle .heroLine {
+    display: block;
+  }
+
+  .heroTitle .heroLine {
+    animation: titleLineEnter 240ms ease-out 660ms both;
+
+    &:nth-child(2) {
+      animation-delay: 840ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 1020ms;
+    }
+  }
+
+  .heroTitle .underline {
+    text-decoration: none;
+  }
+
+  .heroTitle .heroLine:last-child {
+    position: relative;
+    width: fit-content;
+
+    &::after {
+      @include heading-motion.underline-stroke;
+      animation: drawUnderline 486ms ease-out 1260ms both;
+    }
+  }
+
+  .reviewCardLink {
+    gap: 0.1rem;
+    animation: heroFadeIn 260ms ease-out 1746ms both;
+    padding: 0.45rem 0.8rem 0.9rem;
+    line-height: 1.06;
+    box-shadow: 0 4px 12px rgb(29 76 123 / 8%);
+  }
+
+  .reviewCardStars {
+    display: block;
+    grid-row: 1;
+    color: #ec3289;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .reviewCardArrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroPhoto,
+  .salesBadge,
+  .reviewCardLink,
+  .heroTitle .heroLine,
+  .heroTitle .heroLine:last-child::after {
+    animation: none;
+  }
+}

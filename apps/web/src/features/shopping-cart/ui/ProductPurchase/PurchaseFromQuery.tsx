@@ -1,16 +1,34 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { startTransition, useOptimistic } from 'react';
 
-import { PurchaseForm } from './PurchaseForm';
+import { resolveOfferRequest } from '@/entities/product';
 
-import type { PurchaseProps } from './PurchaseForm';
+import { selectPurchaseOffer } from '../../model/cart';
+import { PurchaseForm } from '../PurchaseForm';
 
-export const PurchaseFromQuery = (props: PurchaseProps) => {
+import type { ProductPurchaseProps } from './ProductPurchase';
+
+export const PurchaseFromQuery = (props: ProductPurchaseProps) => {
+  const { offer } = props;
   const search = useSearchParams();
-  let requested = 'best-value';
+  const router = useRouter();
+  const pathname = usePathname();
+  const requested = (search?.getAll('offer').length ?? 0) > 1 ? '' : search?.get('offer') ?? 'best-value';
+  const [optimisticRequested, setOptimisticRequested] = useOptimistic(requested);
+  const offers = offer?.purchaseOffers ?? [];
+  const selection = selectPurchaseOffer(offers, resolveOfferRequest(offer, optimisticRequested));
 
-  if (search) requested = search.getAll('offer').length > 1 ? '' : search.get('offer') ?? 'best-value';
+  const selectOffer = (id: string) => {
+    const query = new URLSearchParams(window.location.search);
+    query.set('offer', id);
 
-  return <PurchaseForm {...props} requested={requested}/>;
+    startTransition(() => {
+      setOptimisticRequested(id);
+      router.push(`${pathname}?${query}`, { scroll: false });
+    });
+  };
+
+  return <PurchaseForm {...props} offers={offers} {...selection} onChange={selectOffer}/>;
 };

@@ -1,0 +1,54 @@
+@use '../heading-motion';
+
+.section {
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block-start: clamp(1.7rem, 5vw, 3.85rem);
+
+  .heading {
+    gap: 0.65rem;
+    margin-block-end: clamp(0.75rem, 3vw, 1.5rem);
+
+    h2 {
+      font-size: clamp(1.7rem, 8.6vw, 3.25rem);
+    }
+  }
+}
+
+@include heading-motion.reveal-title;
+
+.reviewCard {
+  padding: clamp(0.8rem, 3.4vw, 1.75rem);
+  border: 1px solid #d5e4f2;
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: 0 3px 9px rgb(15 40 77 / 8%);
+
+  > span {
+    display: block;
+    height: 0.72em;
+    color: var(--home-pink);
+    font-size: clamp(2.75rem, 11vw, 4rem);
+    font-weight: 850;
+    line-height: 1;
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.1rem, 4.5vw, 1.55rem);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  blockquote {
+    margin: 0;
+    font-size: clamp(0.92rem, 3.7vw, 1.15rem);
+    line-height: 1.38;
+  }
+}
+
+.panelButton {
+  margin: 0.5rem var(--home-gutter) 0;
+}

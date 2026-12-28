@@ -1,4 +1,4 @@
-import { ProductRating } from '@/entities/product';
+import { ProductRating } from '@/entities/product/index.ui';
 import { Reveal } from '@/shared/ui/Reveal';
 
 import styles from './styles.module.scss';
@@ -25,7 +25,7 @@ export const FeedbackOverview = (props: Props) => {
         <p className={styles.description}>{copy.description}</p>
       </Reveal>
       <div className={styles.layout}>
-        <ProductRating copy={copy} href='#reviews-heading'/>
+        <ProductRating copy={copy} href='/reviews'/>
         <div className={styles.insights}>
           {insights.map((insight, index) => (
             <Reveal className={styles.card} delay={index * 100} key={insight.title}>

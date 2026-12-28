@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { ArrowUpRightIcon } from '../ArrowUpRightIcon';
+
 import styles from './styles.module.scss';
 
 import type { ReactNode } from 'react';
@@ -29,7 +31,7 @@ export const ActionLink = (props: Props) => {
         data-analytics-location={analyticsLocation}
       >
         <span>{children}</span>
-        <span className={styles.arrow} aria-hidden='true'>↗</span>
+        <ArrowUpRightIcon className={styles.arrow}/>
       </a>
     );
   }
@@ -37,7 +39,7 @@ export const ActionLink = (props: Props) => {
   return (
     <Link className={classes} href={href}>
       <span>{children}</span>
-      <span className={styles.arrow} aria-hidden='true'>↗</span>
+      <ArrowUpRightIcon className={styles.arrow}/>
     </Link>
   );
 };

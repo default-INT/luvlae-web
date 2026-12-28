@@ -138,7 +138,7 @@
         "secondaryAction": "Explore product details",
         "purchaseNote": "Choose your pack and add one set to your cart.",
         "imageOneAlt": "Luvlae Berberine Patches box beside a sheet of iridescent patches",
-        "imageTwoAlt": "Open Luvlae Berberine Patches box with a sheet of patches",
+        "imageTwoAlt": "Luvlae Berberine Patches box and patch sheet inside a light blue handbag",
         "imageThreeAlt": "Close view of the Luvlae Berberine Patches box and patch sheet",
         "galleryImages": {
           "one": "Luvlae Berberine Patches box beside a sheet of pearly patches",
@@ -411,6 +411,71 @@
       }
     },
     "home": {
+      "redesign": {
+        "announcement": "60 patches. One simple daily ritual.",
+        "productName": "Luvlae Berberine Patches",
+        "purchaseSubtitle": "(Upgraded GLP-1)",
+        "heroTitle": "A little patch.",
+        "heroEmphasis": "A simpler",
+        "heroEmphasisEnd": "routine.",
+        "heroReviewPrompt": "Your everyday routine, in your words.",
+        "viewProduct": "View Product",
+        "brandStrip": "Peel. Apply. Go. ✦ Your routine, simplified.",
+        "shippingShort": "Free U.S. shipping*",
+        "guaranteeShort": "30-Day Guarantee*",
+        "policyNote": "*Contiguous U.S. shipping and eligible first orders. Terms apply.",
+        "shippingLong": "Free Shipping · Contiguous U.S.",
+        "guaranteeLong": "30-Day Guarantee · Eligible First Order",
+        "purchaseGallery": {
+          "pack": "Luvlae Berberine Patches box beside a sheet of pearlescent patches",
+          "wear": "Daily wear graphic with a close-up of the pearlescent patch and four feature icons",
+          "application": "Four illustrated steps for peeling, applying, wearing, and removing a patch",
+          "lifestyle": "People wearing patches on the go, at work, at home, and during a workout",
+          "supply": "Luvlae box and patch sheets beside a two-month calendar"
+        },
+        "purchaseDescription": "60 patches in every box. Choose the set that fits your routine.",
+        "packSavings": "Save {{amount}} vs. buying separately",
+        "routine": {
+          "title": "Your patch in",
+          "titleEnd": "real life",
+          "description": "Simple moments. Your everyday routine.",
+          "peel": {
+            "caption": "Peel & apply",
+            "alt": "Fingers peeling a pearlescent patch from its backing sheet"
+          },
+          "wear": {
+            "caption": "Apply and go",
+            "alt": "Pearlescent patch on a woman’s upper arm"
+          },
+          "pack": {
+            "caption": "Keep your box handy",
+            "alt": "Luvlae Berberine Patches box and patch sheet inside a light blue handbag"
+          }
+        },
+        "carousel": {
+          "slide": "{{position}} of {{total}} · {{title}}"
+        },
+        "storiesTitle": "So many",
+        "storiesEmphasis": "everyday stories.",
+        "storiesLabel": "Everyday stories",
+        "storiesDisclosure": "Lifestyle photos illustrate excerpts from supplied review texts.",
+        "moreStories": "Explore more stories",
+        "guideTitle": "Still curious?",
+        "guideSubtitle": "Get to know Luvlae.",
+        "guideImageAlt": "Woman applying a patch to her upper arm",
+        "guideOriginBadgeAlt": "Developed in the USA. Especially for you.",
+        "customerReviews": "Customer Reviews",
+        "reviewsTitle": "Your routine.",
+        "reviewsEmphasis": "Your words.",
+        "reviewsDescription": "A few everyday experiences with Luvlae.",
+        "readAllReviews": "Read All Reviews",
+        "finalImageAlt": "Woman in a light blue top with folded arms and a patch on her upper arm",
+        "finalTitle": "Ready to make it",
+        "finalEmphasis": "your ritual?",
+        "finalDescription": "Your Luvlae routine starts with one patch.",
+        "choosePack": "Choose Your Pack",
+        "readReviews": "Read Customer Reviews"
+      },
       "promo": {
         "eyebrow": "LUVLAE",
         "titleLineOne": "Berberine",
@@ -556,6 +621,7 @@
             "displayName": "Emily R.",
             "rating": "5",
             "title": "A simple start to the morning",
+            "excerpt": "These are easy to apply, and I like that I don’t have to prepare a drink or swallow another capsule.",
             "topic": "Morning routine",
             "body": "I’m always looking for ways to keep my morning routine simple, so the patch format caught my attention. These are easy to apply, and I like that I don’t have to prepare a drink or swallow another capsule. I usually put one on while getting dressed. It’s a straightforward little step that fits into my day."
           },
@@ -563,6 +629,7 @@
             "displayName": "Lauren M.",
             "rating": "5",
             "title": "A discreet little step",
+            "excerpt": "I wear mine under clothing, so it doesn’t become something I have to explain or draw attention to.",
             "topic": "Discreet design",
             "body": "What I appreciate most is how discreet the patches are. I wear mine under clothing, so it doesn’t become something I have to explain or draw attention to. The application is simple, too. For someone who prefers a low-fuss routine, the format is really appealing."
           },
@@ -570,6 +637,7 @@
             "displayName": "Rachel T.",
             "rating": "4",
             "title": "Thoughtfully part of my routine",
+            "excerpt": "The box contains 60 patches, which is convenient, and the directions make application straightforward.",
             "topic": "Everyday convenience",
             "body": "I’m in my 40s, and I’ve become much more selective about what I add to my daily routine. I wanted something easy to use, with ingredient information I could read before trying it. The box contains 60 patches, which is convenient, and the directions make application straightforward. I also like the compact packaging."
           },
@@ -1587,6 +1655,19 @@
     "aboutPageMetadata": {
       "title": "About Luvlae | A Simpler Everyday Routine",
       "description": "Get to know Luvlae’s philosophy: simple routines, thoughtful product choices, and clear information about our berberine patch format."
+    },
+    "reviewsPage": {
+      "metadata": {
+        "title": "Customer Reviews | Luvlae Berberine Patches",
+        "description": "Read experiences with the Luvlae Berberine Patch format, from applying a patch to fitting it into an everyday routine."
+      },
+      "title": "Luvlae Berberine Patches Reviews",
+      "reviewListTitle": "All reviews",
+      "storiesTitle": "Everyday routine stories",
+      "storiesLink": "Explore everyday routine stories",
+      "storiesDisclosure": "Read excerpts from the reviews above alongside examples of everyday routines.",
+      "exampleLabel": "Illustrative example",
+      "productLink": "View Luvlae Berberine Patches"
     }
   }
 }

@@ -27,3 +27,26 @@
     padding: 9px 12px;
   }
 }
+
+@media (max-width: 640px) {
+  .compact {
+    position: relative;
+    isolation: isolate;
+    min-width: 46px;
+    padding: 0 10px;
+    background: transparent;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: 9px 0;
+      border-radius: inherit;
+      background: #0b315d;
+      content: '';
+    }
+
+    .empty {
+      display: none;
+    }
+  }
+}

@@ -22,7 +22,18 @@ export const getProductAnalytics = (offer: ProductOffer, quantity = 1, initialOf
 
 export const getHomeOfferListAnalytics = (offers: PurchaseOffer[]): ItemListParameters => ({
   item_list_id: 'home_purchase_offers', item_list_name: 'Home purchase offers', currency: 'USD',
-  items: offers.slice(0, 3).map((offer, index) => ({ item_id: product.sku,
-    item_name: `${product.name} — ${offer.unitsPerPack}-Pack`, item_variant: offer.offerId,
-    price: offer.price.unitAmount / 100, quantity: 1, index })),
+  items: offers.slice(0, 3).flatMap((offer, index) => {
+    const price = offer.price?.unitAmount;
+
+    if (offer.price?.currency !== 'USD' || !Number.isSafeInteger(price) || price <= 0) return [];
+
+    return [{
+      item_id: product.sku,
+      item_name: `${product.name} — ${offer.unitsPerPack}-Pack`,
+      item_variant: offer.offerId,
+      price: price / 100,
+      quantity: 1,
+      index,
+    }];
+  }),
 });

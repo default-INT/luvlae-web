@@ -5,19 +5,21 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 
 import { siteUrl } from '@/shared/config/site';
-import { getOfferSchema, product, ProductRating } from '@/entities/product';
+import { getOfferSchema, product } from '@/entities/product';
+import { ProductRating } from '@/entities/product/index.ui';
 import { getProductOffer } from '@/entities/product/index.server';
 import { ProductPurchase } from '@/features/shopping-cart';
 import { defaultLocale } from '@/shared/config/i18n';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
+import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { ActionLink } from '@/shared/ui/ActionLink';
 import { Reveal } from '@/shared/ui/Reveal';
+import { ProductGallery } from '@/widgets/ProductGallery';
 import { SiteFooter } from '@/widgets/SiteFooter';
 import { SiteHeader } from '@/widgets/SiteHeader';
 
 import { CustomerStory } from '../CustomerStory';
 import { ProductFaq } from '../ProductFaq';
-import { ProductGallery } from '../ProductGallery';
 import { ProductViewEvent } from '../ProductViewEvent';
 
 import styles from './styles.module.scss';
@@ -116,7 +118,7 @@ export const ProductPage = async () => {
                 unitsSoldLabel={commerce.unitsSoldLabel}
               />
               <div className={styles.galleryFeedback}>
-                <ProductRating copy={feedback} href='/#reviews-heading' variant='product'/>
+                <ProductRating copy={feedback} href='/reviews' variant='product'/>
                 <CustomerStory
                   label={page.hero.customerStory}
                   review={customerReviews[galleryReviewIndex]}
@@ -136,7 +138,7 @@ export const ProductPage = async () => {
               <p className={styles.subtitle}>{page.hero.subtitle}</p>
               <ProductPurchase offer={offer} copy={commerce}/>
               <p className={styles.purchaseNote}>{page.hero.purchaseNote}</p>
-              <Link className={styles.inlineLink} href='#product-details'>{page.hero.secondaryAction} ↗</Link>
+              <Link className={styles.inlineLink} href='#product-details'>{page.hero.secondaryAction} <ArrowUpRightIcon/></Link>
               <ul className={styles.benefits}>
                 {Object.values(page.hero.benefits).map(benefit => (
                   <li key={benefit.title}>
@@ -218,7 +220,7 @@ export const ProductPage = async () => {
                 <article className={styles.resourceCard} key={resource.href}>
                   <div className={styles.resourceIcon}><Image src={resource.icon} alt='' width={24} height={24}/></div>
                   <h3>{resource.title}</h3><p>{resource.body}</p>
-                  <Link href={resource.href}>{page.resources.link} <span aria-hidden='true'>↗</span></Link>
+                  <Link href={resource.href}>{page.resources.link} <ArrowUpRightIcon/></Link>
                 </article>
               ))}
             </Reveal>
@@ -250,7 +252,7 @@ export const ProductPage = async () => {
               <p>{page.faq.description}</p>
             </Reveal>
             <ProductFaq questions={questions}/>
-            <Link className={styles.inlineLink} href='/faq'>{page.faq.moreLink} ↗</Link>
+            <Link className={styles.inlineLink} href='/faq'>{page.faq.moreLink} <ArrowUpRightIcon/></Link>
           </div>
         </section>
 

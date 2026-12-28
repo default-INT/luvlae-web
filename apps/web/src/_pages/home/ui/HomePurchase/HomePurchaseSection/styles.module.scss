@@ -1,0 +1,76 @@
+.section {
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+  width: min(var(--home-width, 1080px), calc(100% - 2 * var(--home-gutter, 16px)));
+  margin: clamp(24px, 5vw, 64px) auto;
+  color: var(--home-ink, var(--color-navy));
+  scroll-margin-top: 16px;
+}
+
+.intro {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  > p {
+    margin: 0;
+  }
+}
+
+.productSubtitle {
+  display: block;
+  margin-block-start: 0.25em;
+  font-size: 0.75em;
+  font-weight: 750;
+  letter-spacing: normal;
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: var(--home-panel, #e1eefc);
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+
+  svg {
+    flex: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.form {
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+  }
+}

@@ -74,7 +74,7 @@ test('every indexable path has a real, non-future sitemap lastmod date', async (
   const { indexableInformationPaths } = await import('../src/_pages/information/model/pages');
 
   const paths = ['/', '/contact', '/shipping', '/returns', '/terms', '/privacy', '/about-product',
-    '/products/berberine-patches', '/ingredients', ...indexableInformationPaths];
+    '/products/berberine-patches', '/reviews', '/ingredients', ...indexableInformationPaths];
 
   for (const path of paths) {
     const date = pageLastModified[path];

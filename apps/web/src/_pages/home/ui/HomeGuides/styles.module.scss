@@ -1,0 +1,91 @@
+.section {
+  display: grid;
+  gap: 0.8rem;
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block-start: clamp(1.7rem, 5vw, 3.85rem);
+
+  h2 {
+    font-size: clamp(1.55rem, 6vw, 3rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.guideSubtitle {
+  font-size: clamp(1.1rem, 5vw, 1.7rem);
+  font-weight: 650;
+}
+
+.banner {
+  position: relative;
+}
+
+.guideImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--home-radius);
+  object-fit: cover;
+  aspect-ratio: 960 / 370;
+  background: var(--home-panel);
+  object-position: left center;
+}
+
+.originBadge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 6%;
+  width: 32%;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.guideLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(0.65rem, 4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    align-content: center;
+    min-height: 44px;
+    border-block-end: 1px solid #c9dff5;
+    color: var(--home-ink);
+    font-size: clamp(0.88rem, 3.6vw, 1.05rem);
+    font-weight: 750;
+    line-height: 1.25;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (min-width: 760px) {
+  .section {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+
+    > :first-child,
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .guideImage {
+    height: 100%;
+    min-height: 190px;
+  }
+}

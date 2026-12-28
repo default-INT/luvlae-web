@@ -4,3 +4,7 @@ export { ProductPurchase } from './ui/ProductPurchase';
 export { OrderCartSync } from './ui/OrderCartSync';
 export { ShippingAddressForm } from './ui/ShippingAddressForm';
 export { PurchasePolicyTags } from './ui/PurchasePolicyTags';
+export { PurchaseForm } from './ui/PurchaseForm';
+export { PurchaseButton } from './ui/PurchaseButton';
+export { getHomePurchaseOffers, selectHomePurchase } from './model/home-purchase';
+export { hasPurchasePrice } from './model/purchase-price';

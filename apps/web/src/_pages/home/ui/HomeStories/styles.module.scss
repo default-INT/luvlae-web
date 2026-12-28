@@ -1,0 +1,74 @@
+@use '../heading-motion';
+
+.section {
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block-start: clamp(1.7rem, 5vw, 3.85rem);
+
+  .heading {
+    gap: 0.65rem;
+    margin-block-end: clamp(0.75rem, 3vw, 1.5rem);
+
+    h2 {
+      font-size: clamp(1.7rem, 8.6vw, 3.25rem);
+    }
+  }
+}
+
+.heading .eyebrow {
+  color: #2f4d74;
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+@include heading-motion.reveal-title;
+
+.storyCard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: #f9e1ee;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.15;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  figcaption {
+    display: grid;
+    justify-items: start;
+    align-content: space-between;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+  }
+
+  blockquote {
+    margin: 0;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    font-weight: 850;
+    line-height: 1.25;
+  }
+
+  span {
+    display: block;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    background: #0b315d;
+    color: #eff8ff;
+    font-size: clamp(0.72rem, 3vw, 0.95rem);
+    text-align: center;
+  }
+}
+
+.disclosure {
+  margin: 0.35rem var(--home-gutter) 0.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}

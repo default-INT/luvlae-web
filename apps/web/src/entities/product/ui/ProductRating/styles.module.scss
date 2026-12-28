@@ -62,6 +62,11 @@
   .stars {
     font-size: 1.15rem;
   }
+
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
 }
 
 .reviewCount {

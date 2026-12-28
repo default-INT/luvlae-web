@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { siteUrl } from '@/shared/config/site';
 import { SiteFooter } from '@/widgets/SiteFooter';
 import { SiteHeader } from '@/widgets/SiteHeader';
+import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 
 import styles from './styles.module.scss';
 
@@ -51,7 +52,7 @@ export const ProductFilmPage = (props: Props) => {
           <a href='/video/product-video.mp4'>{video.fallback}</a>
         </video>
         <p>{video.description}</p>
-        <Link href='/products/berberine-patches'>{dictionary.home.hero.button} ↗</Link>
+        <Link href='/products/berberine-patches'>{dictionary.home.hero.button} <ArrowUpRightIcon/></Link>
       </main>
       <SiteFooter dictionary={dictionary}/>
       {video.uploadDate && (
