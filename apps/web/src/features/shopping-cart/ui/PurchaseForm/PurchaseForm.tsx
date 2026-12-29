@@ -59,7 +59,7 @@ export const PurchaseForm = (props: PurchaseFormProps) => {
         <strong>{awaitingChoice ? '—' : price}</strong>
       </p>
       <PurchaseButton key={selected?.offerId} offer={offer} selected={selected} copy={copy} variant={variant}/>
-      <PurchasePolicyTags copy={copy} className={home ? styles.policies : undefined}/>
+      <PurchasePolicyTags copy={copy} className={home ? styles.policies : styles.productPolicies}/>
       {unavailable && (
         <p role='alert'>
           {copy.offerError}{' '}
@@ -69,7 +69,9 @@ export const PurchaseForm = (props: PurchaseFormProps) => {
         </p>
       )}
       {selected && (!home || !available) && (
-        <p className={styles.availability} role='status'>{available ? copy.inStock : copy.soldOut}</p>
+        <p className={available ? `${styles.availability} ${styles.inStock}` : styles.availability} role='status'>
+          {available ? copy.inStock : copy.soldOut}
+        </p>
       )}
     </div>
   );

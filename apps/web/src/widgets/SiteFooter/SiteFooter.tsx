@@ -9,10 +9,11 @@ import type { Dictionary } from '@/shared/config/i18n';
 
 export interface SiteFooterProps {
   dictionary: Dictionary;
+  compactProduct?: boolean;
 }
 
 export const SiteFooter = (props: SiteFooterProps) => {
-  const { dictionary } = props;
+  const { dictionary, compactProduct } = props;
   const { siteFooter } = dictionary;
 
   const groups = [
@@ -49,7 +50,7 @@ export const SiteFooter = (props: SiteFooterProps) => {
   ];
 
   return (
-    <footer className={styles.footer}>
+    <footer className={compactProduct ? `${styles.footer} ${styles.compactProduct}` : styles.footer}>
       <div className={styles.inner}>
         <div className={styles.grid}>
           <div className={styles.brandBlock}>
@@ -69,6 +70,25 @@ export const SiteFooter = (props: SiteFooterProps) => {
             </div>
           ))}
         </div>
+        {compactProduct && (
+          <div className={styles.productNavigation}>
+            <nav aria-label={siteFooter.exploreGroup}>
+              <Link href='/contact'>{dictionary.productPage.mobile.footerContact}</Link>
+              <Link href='/privacy'>{dictionary.productPage.mobile.footerPrivacy}</Link>
+              <Link href='/returns'>{dictionary.productPage.mobile.footerReturns}</Link>
+            </nav>
+            {groups.map(group => (
+              <details key={group.title}>
+                <summary>{group.title}</summary>
+                <ul>
+                  {group.links.map(link => (
+                    <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        )}
         <div className={styles.bottom}>
           <div className={styles.copyright}>
             <span>{interpolate(siteFooter.copyright, { year: new Date().getFullYear() })}</span>

@@ -38,3 +38,22 @@
     outline-offset: -5px;
   }
 }
+
+.mobilePrice {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .add {
+    min-height: 48px;
+    margin-top: 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 1rem;
+    font-weight: 850;
+  }
+
+  .mobilePrice {
+    display: inline;
+  }
+}

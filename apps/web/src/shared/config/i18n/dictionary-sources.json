@@ -107,6 +107,24 @@
       }
     },
     "productPage": {
+      "mobile": {
+        "countBanner": "60 patches in every box",
+        "subtitle": "A little addition to your everyday.",
+        "easyToApply": "Easy to apply",
+        "discreet": "Discreet format",
+        "travelFriendly": "Travel-friendly",
+        "routineTitle": "Made to fit your day.",
+        "routineBody": "Peel, apply, and follow the directions on your pack.",
+        "routineImageAlt": "A woman applying a patch to her upper arm",
+        "ingredients": "Ingredients",
+        "howTo": "How to Use",
+        "safety": "Safety & Care",
+        "policies": "Shipping & Returns",
+        "reviews": "Read Customer Reviews",
+        "footerContact": "Contact",
+        "footerPrivacy": "Privacy",
+        "footerReturns": "Returns"
+      },
       "breadcrumbLabel": "Breadcrumb",
       "home": "Home",
       "breadcrumbCurrent": "Berberine Patches",

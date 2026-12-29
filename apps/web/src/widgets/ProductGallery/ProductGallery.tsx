@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { interpolate } from '@/shared/lib/i18n';
 
@@ -26,6 +26,19 @@ export const ProductGallery = (props: ProductGalleryProps) => {
   const name = useId();
   const [activeIndex, setActiveIndex] = useState(0);
   const home = variant === 'home';
+  const thumbnailStrip = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const strip = thumbnailStrip.current;
+
+    if (!strip || home || strip.scrollWidth <= strip.clientWidth) return;
+
+    const active = strip.children.item(activeIndex);
+
+    if (active instanceof HTMLElement) {
+      strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+    }
+  }, [activeIndex, home]);
 
   const sources = home ? props.images : Object.values(dictionary.galleryImages).map((alt, index) => ({
     src: `/images/luvlae-product-gallery-${index + 1}.webp`,
@@ -94,7 +107,7 @@ export const ProductGallery = (props: ProductGalleryProps) => {
             <span aria-hidden='true'>›</span>
           </button>
         </div>
-        <div className={styles.thumbnails}>
+        <div className={styles.thumbnails} ref={thumbnailStrip}>
           {images.map((item, index) => (
             <label className={item.optionClass} htmlFor={item.id} key={item.id}>
               <Image src={item.src} alt='' width={120} height={120}/>

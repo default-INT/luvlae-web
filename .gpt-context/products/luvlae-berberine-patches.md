@@ -120,3 +120,9 @@ Recheck the live listing before using any price, promotion, availability, sales,
 - [`/reviews`](../apps/web/app/(default)/reviews/page.tsx) renders the 15 supplied texts in dictionary order and discloses the illustrative names and ratings. The first five are visible initially. A native disclosure contains the other ten in the server HTML so they remain available without JavaScript.
 - Everyday routine stories use the same dictionary as the Home carousel. The four generated examples are labelled as illustrative on the reviews route. The remaining four are excerpts from the supplied review texts. Product, checkout, and Home continue to use the same review entries.
 - The Product rating card and Home review links point to `/reviews`. The route includes canonical and social metadata and a public sitemap entry. It inherits stage crawl restrictions and adds stage robots metadata. No review or rating structured data is emitted by the route.
+
+## Mobile product page
+
+- At viewport widths up to 620 px, [ProductPage](../../apps/web/src/_pages/product/ui/ProductPage/ProductPage.tsx) shows a 60-count strip below the shared header, a single-row gallery, and a compact one-time purchase card. The existing offer resolver owns default selection and the amount shown in both the total and CTA.
+- Mobile presents usage and policies as disclosures and links directly to the ingredient, usage, safety, science, FAQ, and reviews pages. The PDP footer keeps the policy shortcuts visible and groups the remaining links in disclosures. The desktop PDP retains its full editorial sections.
+- The mobile routine card uses [generated lifestyle artwork](../../apps/web/public/images/main/luvlae-mobile-routine-background.webp) based on the supplied reference. The artwork is illustrative and the card directs customers to the package instructions.

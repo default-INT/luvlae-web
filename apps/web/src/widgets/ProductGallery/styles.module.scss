@@ -276,3 +276,35 @@
     }
   }
 }
+
+@media (max-width: 620px) {
+  .gallery:not(.home) {
+    .mainImage {
+      aspect-ratio: 1.6;
+      border-radius: 12px;
+    }
+
+    .badge,
+    .note {
+      display: none;
+    }
+
+    .thumbnails {
+      position: relative;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 68px;
+      gap: 6px;
+      justify-content: safe center;
+      overflow-x: auto;
+      margin: 4px 0 0;
+      padding: 5px;
+      scrollbar-width: thin;
+
+      label {
+        aspect-ratio: 1.4;
+        border-radius: 7px;
+      }
+    }
+  }
+}

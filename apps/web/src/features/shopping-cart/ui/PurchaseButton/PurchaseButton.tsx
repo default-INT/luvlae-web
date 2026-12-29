@@ -26,7 +26,7 @@ export const PurchaseButton = (props: PurchaseButtonProps) => {
   const [addError, setAddError] = useState(false);
   const available = offer?.salesEnabled && hasPurchasePrice(selected) && selected.availableQuantity > 0;
   const disabled = !ready || busy || !!pending || !available;
-  const showPrice = variant === 'home' && hasPurchasePrice(selected);
+  const hasPrice = hasPurchasePrice(selected);
 
   const addPack = () => {
     if (disabled || !offer || !selected) return;
@@ -37,7 +37,12 @@ export const PurchaseButton = (props: PurchaseButtonProps) => {
   return (
     <>
       <button type='button' className={variant === 'home' ? styles.home : styles.add} disabled={disabled} onClick={addPack}>
-        {copy.addToCart}{showPrice && ` — ${money(selected.price.unitAmount, selected.price.currency)}`}
+        {copy.addToCart}
+        {hasPrice && (
+          <span className={variant === 'product' ? styles.mobilePrice : undefined}>
+            {` — ${money(selected.price.unitAmount, selected.price.currency)}`}
+          </span>
+        )}
       </button>
       {addError && <p role='alert'>{copy.cartLimit}</p>}
     </>
