@@ -28,6 +28,7 @@ Add focused notes here when the project gains durable architecture, development 
 - [QA environment proposal](qa-environment.md)
 - [On-site commerce plan](commerce-plan.md)
 - [Storefront cart and mock checkout](commerce-ui.md)
+- [CartDrawer — техническое задание на редизайн](cart-drawer-redesign.md)
 - [DTC conversion: technical solution and agreed data-model direction](dtc-bundles-technical-solution.md)
 - [DTC conversion: phased implementation and release plan](dtc-bundles-implementation-plan.md)
 - [DTC conversion: Stage 1 schema compatibility](dtc-bundles-s1.md)

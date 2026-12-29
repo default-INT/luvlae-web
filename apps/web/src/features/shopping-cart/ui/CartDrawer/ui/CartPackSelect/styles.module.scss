@@ -1,4 +1,8 @@
-.select { min-width: 0; margin: 16px 0; }
+.select {
+  position: relative;
+  min-width: 0;
+  margin: 16px 0;
+}
 .label { display: block; margin-bottom: 8px; font-size: .78rem; font-weight: 650; }
 .trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px;
   border: 1px solid var(--color-border); border-radius: 12px; background: white; color: var(--color-navy);
@@ -7,9 +11,23 @@
   svg { flex-shrink: 0; color: var(--color-accent); transition: transform 180ms ease; }
   &[aria-expanded='true'] { border-color: var(--color-accent); background: var(--color-surface-muted); } }
 .rotated { transform: rotate(180deg); }
-.panel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
-  transition: grid-template-rows 180ms ease, opacity 180ms ease, visibility 180ms; }
-.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.panel {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 180ms ease, opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
 .clip { overflow: hidden; min-height: 0; }
 .list { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; padding: 5px;
   border: 1px solid var(--color-border); border-radius: 12px; background: white; }

@@ -62,7 +62,7 @@ All other storefront product links also request Best Value, including cart item 
 
 ## Cart pack selector — 2026-11-10 (local)
 
-CartDrawer uses page-local `ui/CartPackSelect` instead of a native select. The list expands in normal flow inside the scrollable Drawer (no clipped overlay on small screens), with 48px trigger/52px options, bounded list scrolling, hover/open transitions and reduced-motion support. It exposes listbox/option semantics, arrow/Home/End navigation, Enter/Space selection, Escape dismissal with focus restoration, and outside/blur dismissal. Existing checkout cancellation before pack replacement remains unchanged; unavailable packs are disabled.
+CartDrawer uses page-local `ui/CartPackSelect` instead of a native select. The list opens below its trigger as an absolute overlay within the scrollable Drawer, with 48px trigger/52px options, bounded list scrolling, hover/open transitions and reduced-motion support. It exposes listbox/option semantics, arrow/Home/End navigation, Enter/Space selection, Escape dismissal with focus restoration, and outside/blur dismissal. Existing checkout cancellation before pack replacement remains unchanged; unavailable packs are disabled.
 
 ## Cart feedback and policy tags — 2026-11-10 (local)
 
@@ -85,3 +85,9 @@ Homepage promo mockup applied: its View Product CTA is 50% of the copy width (22
 `ProductPurchase` uses React `useOptimistic` inside the router navigation transition. Pack radio state, total, availability and Add to cart payload immediately derive from the optimistic offer ID while the query-string navigation is pending. The committed URL remains the base state for back/forward, failed/interrupted transitions and refreshed catalog validation; existing unavailable-offer fallback remains in place. Selection stays interactive during navigation; cart busy/pending-checkout locks still apply.
 
 Homepage promo policy tags join the initial text entrance sequence with the same 800ms easing and 880/1000ms stagger after the CTA. They stay visible afterward; reduced motion skips the entrance and keyboard focus reveals a tag immediately.
+
+## CartDrawer redesign
+
+The drawer scrolls as one panel and shows separate selection and order summary cards. The product row shows the line amount and `Choose Your Pack` shows the price of one set. The summary uses `Calculated at checkout` for taxes, with the included tax already accounted for in the catalog price. Standard shipping is free for supported contiguous U.S. addresses, so the two displayed subtotals match. See the [design spec](cart-drawer-redesign.md).
+
+When the drawer has spare vertical space, the order summary and everything below it sit at the bottom. On shorter screens, the same content scrolls with the cart. The gradient spans the title and selection area and fades into the drawer background at the order summary. The title's SVG strokes draw on each open, following the product page's animation pattern and respecting reduced motion.

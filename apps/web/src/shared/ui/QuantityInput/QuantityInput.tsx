@@ -5,6 +5,7 @@ import { useId, useState } from 'react';
 import styles from './styles.module.scss';
 
 interface Props {
+  className?: string;
   label: string;
   decreaseLabel: string;
   increaseLabel: string;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export const QuantityInput = (props: Props) => {
-  const { label, decreaseLabel, increaseLabel, value, min = 1, max = 99, disabled, onChange } = props;
+  const { className = '', label, decreaseLabel, increaseLabel, value, min = 1, max = 99, disabled, onChange } = props;
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
   const currentValue = draft === null || draft === '' ? value : Number(draft);
@@ -38,7 +39,7 @@ export const QuantityInput = (props: Props) => {
   };
 
   return (
-    <div className={styles.quantity}>
+    <div className={`${styles.quantity} ${className}`}>
       <label htmlFor={id}>{label}</label>
       <div className={styles.control}>
         <button type='button' aria-label={decreaseLabel} aria-controls={id} disabled={disabled || currentValue <= min}
