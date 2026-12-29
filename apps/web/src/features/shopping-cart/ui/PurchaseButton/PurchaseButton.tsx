@@ -37,12 +37,7 @@ export const PurchaseButton = (props: PurchaseButtonProps) => {
   return (
     <>
       <button type='button' className={variant === 'home' ? styles.home : styles.add} disabled={disabled} onClick={addPack}>
-        {copy.addToCart}
-        {hasPrice && (
-          <span className={variant === 'product' ? styles.mobilePrice : undefined}>
-            {` — ${money(selected.price.unitAmount, selected.price.currency)}`}
-          </span>
-        )}
+        {copy.addToCart}{hasPrice && ` — ${money(selected.price.unitAmount, selected.price.currency)}`}
       </button>
       {addError && <p role='alert'>{copy.cartLimit}</p>}
     </>

@@ -182,48 +182,46 @@
   }
 }
 
-@media (max-width: 620px) {
-  .selector:not(.home) {
-    gap: 6px;
+.selector:not(.home) {
+  gap: 6px;
 
-    legend {
-      margin-bottom: 7px;
-      font-size: 1rem;
+  legend {
+    margin-bottom: 7px;
+    font-size: 1rem;
+  }
+
+  .option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 46px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+
+    &:has(input:checked) {
+      background: color-mix(in srgb, var(--color-accent) 9%, white);
     }
 
-    .option {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 8px;
-      min-height: 46px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-
-      &:has(input:checked) {
-        background: color-mix(in srgb, var(--color-accent) 9%, white);
-      }
-
-      &:has(input:focus-visible) {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 1px;
-      }
-
-      input {
-        margin: 0;
-      }
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 1px;
     }
 
-    .amount {
-      display: grid;
-      justify-items: end;
+    input {
       margin: 0;
     }
+  }
 
-    .badge {
-      position: static;
-      padding: 1px 5px;
-      transform: none;
-    }
+  .amount {
+    display: grid;
+    justify-items: end;
+    margin: 0;
+  }
+
+  .badge {
+    position: static;
+    padding: 1px 5px;
+    transform: none;
   }
 }

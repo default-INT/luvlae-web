@@ -103,7 +103,8 @@ productPage:
     easyToApply: Easy to apply
     discreet: Discreet format
     travelFriendly: Travel-friendly
-    routineTitle: Made to fit your day.
+    routineTitleLead: Made to fit
+    routineTitleEnd: your day.
     routineBody: Peel, apply, and follow the directions on your pack.
     routineImageAlt: A woman applying a patch to her upper arm
     ingredients: Ingredients
@@ -111,9 +112,6 @@ productPage:
     safety: Safety & Care
     policies: Shipping & Returns
     reviews: Read Customer Reviews
-    footerContact: Contact
-    footerPrivacy: Privacy
-    footerReturns: Returns
   breadcrumbLabel: Breadcrumb
   home: Home
   breadcrumbCurrent: Berberine Patches
