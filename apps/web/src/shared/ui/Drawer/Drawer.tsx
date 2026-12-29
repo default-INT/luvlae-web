@@ -11,6 +11,7 @@ interface Props {
   onClose: () => void;
   onAfterClose?: () => void;
   closeDisabled?: boolean;
+  fitVisualViewport?: boolean;
   labelledBy: string;
   className?: string;
   children: ReactNode;
@@ -35,7 +36,10 @@ const lockScroll = (document: Document) => {
 };
 
 export const Drawer = (props: Props) => {
-  const { open, onClose, onAfterClose, closeDisabled = false, labelledBy, className = '', children } = props;
+  const {
+    open, onClose, onAfterClose, closeDisabled = false, fitVisualViewport = false, labelledBy, className = '', children,
+  } = props;
+
   const [present, setPresent] = useState(open);
   const dialog = useRef<HTMLDialogElement>(null);
   const backdropPointer = useRef<number | null>(null);
@@ -64,6 +68,38 @@ export const Drawer = (props: Props) => {
       }
     };
   }, [present]);
+
+  useEffect(() => {
+    const element = dialog.current;
+    const viewport = window.visualViewport;
+
+    if (!present || !fitVisualViewport || !element || !viewport) return;
+
+    const reset = () => {
+      element.style.removeProperty('--drawer-viewport-top');
+      element.style.removeProperty('--drawer-viewport-height');
+    };
+
+    const sync = () => {
+      if (viewport.scale !== 1 || viewport.height <= 0) {
+        reset();
+        return;
+      }
+
+      element.style.setProperty('--drawer-viewport-top', `${viewport.offsetTop}px`);
+      element.style.setProperty('--drawer-viewport-height', `${viewport.height}px`);
+    };
+
+    sync();
+    viewport.addEventListener('resize', sync);
+    viewport.addEventListener('scroll', sync);
+
+    return () => {
+      viewport.removeEventListener('resize', sync);
+      viewport.removeEventListener('scroll', sync);
+      reset();
+    };
+  }, [fitVisualViewport, present]);
 
   useEffect(() => {
     const element = dialog.current;

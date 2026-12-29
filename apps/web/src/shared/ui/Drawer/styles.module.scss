@@ -1,6 +1,10 @@
 .drawer {
-  position: fixed; inset: 0 0 0 auto; width: min(100%, var(--drawer-width, 480px)); height: 100dvh; max-height: 100dvh;
-  max-width: 100%; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--color-background);
+  position: fixed;
+  inset: var(--drawer-viewport-top, 0) 0 auto auto;
+  width: min(100%, var(--drawer-width, 480px));
+  height: var(--drawer-viewport-height, 100dvh);
+  max-height: var(--drawer-viewport-height, 100dvh);
+  max-width: 100%; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--drawer-background, var(--color-background));
   color: var(--color-navy); box-shadow: -16px 0 64px #001a4026;
   &[open] { display: flex; flex-direction: column; }
   &[data-state='open'] { animation: enter 220ms ease-out both; }

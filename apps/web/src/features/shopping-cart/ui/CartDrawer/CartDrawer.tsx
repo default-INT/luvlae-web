@@ -61,6 +61,7 @@ export const CartDrawer = (props: Props) => {
       onClose={close}
       className={styles.drawer}
       closeDisabled={merging}
+      fitVisualViewport
       labelledBy='cart-title'
     >
       <div className={styles.scroll}>

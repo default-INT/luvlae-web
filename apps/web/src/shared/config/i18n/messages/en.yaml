@@ -801,16 +801,29 @@ commerce:
   shippingAddressError: We could not accept this delivery address. Check the address and choose a state within the contiguous United States.
   loadingAddress: Loading your cart…
   shippingAddressTitle: Delivery address
-  shippingAddressNote: Standard shipping is free within the contiguous United States, with no minimum order. We verify your delivery address before opening payment. Your delivery address cannot be changed during payment; cancel checkout first to enter a different address.
   recipientName: Full recipient name
   addressLineOne: Street address
-  addressLineTwo: Apartment, suite, etc. (optional)
+  addressLineTwo: Apartment, suite, etc.
   addressCity: City
   addressState: State
   addressZip: ZIP code
   chooseState: Choose a state
-  countryUnitedStates: United States (contiguous states and District of Columbia)
   continuePayment: Continue to secure payment
+  delivery:
+    secureCheckout: Secure checkout
+    stepsLabel: Checkout steps
+    cartStep: Cart
+    cartCompleted: Cart, completed
+    deliveryStep: Delivery
+    paymentStep: Payment
+    paymentUpcoming: Payment, upcoming
+    freeStandardShipping: Free standard shipping
+    optional: (optional)
+    country: Country
+    stateRequired: Choose a state to continue.
+    unitedStates: United States
+    addressReminder: Please check your address carefully. To change it later, cancel checkout first.
+    reviewReminder: Review your details before payment.
   checkoutReloadRequired: Please enter your delivery address to start a new checkout. Your cart is saved.
 
 admin:

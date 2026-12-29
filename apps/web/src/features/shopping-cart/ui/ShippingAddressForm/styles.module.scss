@@ -1,12 +1,219 @@
-.card { padding: clamp(22px, 4vw, 40px); border: 1px solid var(--color-border); border-radius: var(--radius-card);
-  background: white; box-shadow: var(--shadow-card); p { color: var(--color-text); line-height: 1.7; } }
-.form, .fields { display: grid; gap: 20px; }
-.fields { min-width: 0; margin: 0; padding: 0; border: 0; }
-.fields label { display: grid; gap: 8px; font-size: .85rem; font-weight: 650;
-  input, select { width: 100%; min-width: 0; min-height: 44px; padding: 12px; border: 1px solid var(--color-border);
-    border-radius: 10px; background: white; color: var(--color-navy); font: inherit; } }
-.button, .secondary { min-height: 46px; padding: 12px 20px; border: 1px solid var(--color-accent); border-radius: 999px;
-  background: var(--color-accent); color: white; font: 700 .85rem var(--font-sans); cursor: pointer;
-  &:disabled { opacity: .55; cursor: wait; } }
-.secondary { background: transparent; color: var(--color-accent); }
-.error { padding: 14px; border-radius: 10px; background: #fff0f0; color: #963535; }
+.content {
+  --delivery-control-height: 44px;
+
+  p {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.4;
+  }
+}
+
+.form,
+.fields {
+  display: grid;
+  gap: 10px;
+}
+
+.shippingBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 5px 8px;
+  border-radius: 11px;
+  background: #d3e6fb;
+  font-size: 0.78rem;
+  text-align: center;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--color-navy);
+  }
+
+  strong {
+    color: var(--color-navy);
+    font-weight: 850;
+  }
+}
+
+.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  label {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--delivery-control-height);
+    padding: 0 10px;
+    border: 1px solid #aeb9ce;
+    border-radius: 8px;
+    background: white;
+    color: var(--color-navy);
+    font: 500 1rem var(--font-sans);
+  }
+}
+
+.optional {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.addressRow {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 12px);
+}
+
+.postalRow {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fields .country input {
+  border-color: #d9dfe9;
+  background: #eef0f4;
+  color: var(--color-text);
+}
+
+.addressReminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-block: 4px 8px;
+  font-size: 0.78rem;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--color-blue);
+  }
+}
+
+.button,
+.secondary {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: white;
+  font: 700 0.85rem var(--font-sans);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-inline: -7px;
+  padding-inline: 8px;
+  border-color: #e6006c;
+  background: #e6006c;
+  font-size: clamp(0.9rem, 4vw, 1rem);
+  font-weight: 850;
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.content .error {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #963535;
+}
+
+.reviewReminder {
+  display: block;
+  padding-top: 10px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.content .policies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 10px;
+  padding-top: 10px;
+  color: var(--color-navy);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-underline-offset: 2px;
+}
+
+.content .reviewReminder + .policies {
+  padding-top: 3px;
+}
+
+@media (max-width: 319px) {
+  .addressRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .content {
+    --delivery-control-height: 46px;
+  }
+
+  .form,
+  .fields {
+    gap: 14px;
+  }
+
+  .shippingBanner {
+    min-height: 42px;
+    font-size: 0.9rem;
+  }
+
+  .addressRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .addressReminder {
+    font-size: 0.85rem;
+  }
+
+  .submit {
+    margin-inline: 0;
+  }
+
+  .reviewReminder {
+    padding-top: 14px;
+    font-size: 0.8rem;
+  }
+
+  .content .policies {
+    font-size: 0.85rem;
+  }
+}

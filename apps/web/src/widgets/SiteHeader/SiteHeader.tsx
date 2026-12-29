@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { CartButton } from '@/features/shopping-cart';
 
+import { DeliveryHeader } from './ui/DeliveryHeader';
 import { HeaderAnnouncement } from './ui/HeaderAnnouncement';
 import { HeaderLink } from './ui/HeaderLink';
 import styles from './styles.module.scss';
@@ -27,9 +28,16 @@ export const SiteHeader = (props: SiteHeaderProps) => {
     { label: siteHeader.navigation.faq, href: '/faq' },
   ];
 
+  const brand = (
+    <Link href={homePath} className={styles.brand} aria-label={siteHeader.homeLabel}>
+      LUVLAE<span className={styles.brandDot} aria-hidden='true'/>
+    </Link>
+  );
+
   return (
     <>
       <HeaderAnnouncement homePath={homePath} text={dictionary.home.redesign.announcement}/>
+      {homePath === '/' && <DeliveryHeader brand={brand} secureLabel={dictionary.commerce.delivery.secureCheckout}/>}
       <header className={styles.header}>
         <div className={styles.inner}>
           <details className={styles.mobileMenu}>
@@ -38,9 +46,7 @@ export const SiteHeader = (props: SiteHeaderProps) => {
               {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
             </nav>
           </details>
-          <Link href={homePath} className={styles.brand} aria-label={siteHeader.homeLabel}>
-            LUVLAE<span className={styles.brandDot} aria-hidden='true'/>
-          </Link>
+          {brand}
           <nav className={styles.desktopNav} aria-label={siteHeader.navigationLabel}>
             {navigation.map(item => <HeaderLink href={item.href} key={item.href}>{item.label}</HeaderLink>)}
           </nav>

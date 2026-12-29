@@ -199,3 +199,69 @@
     transition: none;
   }
 }
+
+.deliveryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px clamp(12px, 5vw, 20px);
+  background: white;
+  color: #0c1743;
+
+  + .header {
+    display: none;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 1.15rem;
+    font-weight: 850;
+  }
+
+  .brandDot {
+    width: 9px;
+    height: 9px;
+    background: #fa5294;
+  }
+}
+
+.secureCheckout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  svg {
+    flex: none;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .deliveryHeader {
+    min-height: 64px;
+    padding-inline: max(24px, calc((100% - 1080px) / 2));
+
+    .brand {
+      gap: 8px;
+      font-size: 1.5rem;
+    }
+
+    .brandDot {
+      width: 11px;
+      height: 11px;
+    }
+  }
+
+  .secureCheckout {
+    gap: 8px;
+    font-size: 0.9375rem;
+
+    svg {
+      font-size: 1.125rem;
+    }
+  }
+}

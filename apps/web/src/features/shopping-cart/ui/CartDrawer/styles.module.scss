@@ -4,8 +4,8 @@
   --cart-ink: #0c1743;
   --cart-pink: #d90057;
   --cart-line: #c6d3e6;
+  --drawer-background: var(--cart-blue);
 
-  background: var(--cart-blue);
   color: var(--cart-ink);
 
   button {
@@ -33,6 +33,7 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  background-color: var(--cart-blue);
 
   > * {
     flex-shrink: 0;
@@ -40,6 +41,9 @@
 }
 
 .heading {
+  position: sticky;
+  z-index: 2;
+  top: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -108,7 +112,7 @@
   align-items: center;
   gap: clamp(5px, 2vw, 10px);
   min-height: 52px;
-  padding: 9px var(--cart-gutter);
+  padding: 16px var(--cart-gutter) 9px var(--cart-gutter);
 
   h2 {
     margin: 0;
