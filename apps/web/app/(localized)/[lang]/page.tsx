@@ -6,7 +6,9 @@ import { HomePage } from '@/_pages/home';
 import { defaultLocale, isLocale } from '@/shared/config/i18n';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 type HomeRouteProps = PageProps<'/[lang]'>;
 

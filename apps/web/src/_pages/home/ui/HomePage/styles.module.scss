@@ -26,6 +26,36 @@
   margin-block-start: clamp(1.7rem, 5vw, 3.85rem);
 }
 
+.viewProduct {
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  margin-block: clamp(0.55rem, 2vw, 1rem) clamp(0.75rem, 2.4vw, 1.35rem);
+}
+
+@media (max-width: 640px) {
+  .viewProduct {
+    position: sticky;
+    z-index: 10;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    justify-content: center;
+    grid-template-columns: calc(100vw - var(--home-gutter) * 2);
+    // Keep the sticky box itself too narrow for Safari to treat it as a toolbar.
+    width: 0;
+  }
+}
+
+@media (min-width: 760px) {
+  .viewProduct {
+    width: var(--home-action-width);
+    margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+.main .viewProductButton {
+  min-height: clamp(48px, 12vw, 56px);
+}
+
 .brandStrip {
   margin: 0;
   padding: 0.75rem var(--home-gutter);

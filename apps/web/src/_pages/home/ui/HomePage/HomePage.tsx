@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
+import { product } from '@/entities/product';
 import { siteUrl } from '@/shared/config/site';
+import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { Reveal } from '@/shared/ui/Reveal';
 import { SiteFooter } from '@/widgets/SiteFooter';
 
@@ -56,6 +58,14 @@ export const HomePage = (props: HomePageProps) => {
           <HomeHero dictionary={dictionary}/>
 
           <HomeRoutine copy={copy}/>
+
+          <div className={styles.viewProduct}>
+            <Reveal>
+              <Link href={product.path} className={`${sectionStyles.button} ${styles.viewProductButton}`}>
+                {copy.viewProduct} <ArrowUpRightIcon/>
+              </Link>
+            </Reveal>
+          </div>
 
           <Reveal>
             <HomePolicyLinks copy={copy} variant='strip'/>

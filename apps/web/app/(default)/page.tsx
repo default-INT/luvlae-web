@@ -4,7 +4,9 @@ import { HomePage } from '@/_pages/home';
 import { defaultLocale } from '@/shared/config/i18n';
 import { getDictionary } from '@/shared/lib/i18n/index.server';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 // Edge ISR: purged by revalidateStorefront() on catalog/stock writes; TTL is a fallback.
 export const revalidate = 300;

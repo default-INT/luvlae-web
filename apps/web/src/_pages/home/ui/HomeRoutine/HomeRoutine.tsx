@@ -1,8 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
-import { product } from '@/entities/product';
-import { ArrowUpRightIcon } from '@/shared/ui/ArrowUpRightIcon';
 import { Reveal } from '@/shared/ui/Reveal';
 
 import { StoriesCarousel } from '../StoriesCarousel';
@@ -65,9 +62,6 @@ export const HomeRoutine = (props: Props) => {
             ))}
           </StoriesCarousel>
         </div>
-        <Link href={product.path} className={`${sectionStyles.button} ${styles.routineButton}`}>
-          {copy.viewProduct} <ArrowUpRightIcon/>
-        </Link>
       </Reveal>
     </section>
   );
